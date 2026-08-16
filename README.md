@@ -2,7 +2,7 @@
 
 > **Prompt:** *Generate an SVG of a pelican riding a bicycle.*
 
-This repo is a small gallery of raw SVG outputs produced by **local Qwen3.6 models running in
+This repo is a small gallery of raw SVG outputs produced by **local Qwen3.6 / Qwen3.8 models running in
 [`llama.cpp`](https://github.com/ggml-org/llama.cpp)**, evaluated against the informal but surprisingly
 revealing **"pelican riding a bicycle"** benchmark.
 
@@ -65,6 +65,19 @@ The **MoE** model (A3B ≈ 3B active params). The most **anatomically thoughtful
 head crest, a nostril, and both wings extended forward as arms gripping the handlebars, plus a sun and
 clouds. `UD-IQ4_XS` (Unsloth Dynamic) quantization.
 
+### 5. Qwen3.8-27B (UD-Q4\_K\_XL)
+
+<p align="center">
+  <img src="svgs/Qwen3.8-27B-UD-Q4_K_XL.svg" alt="Pelican on a bicycle — Qwen3.8-27B UD-Q4_K_XL" width="480">
+</p>
+
+The first **Qwen3.8** entry — and the first **animated** output: the SVG is full of SMIL
+(`<animate>` / `<animateTransform>`) motion. Wheels with spinning spokes, a rotating crank with legs that
+actually *pedal* (animated `path` data), a flapping wing, a blinking eye, scrolling road dashes, clouds,
+trees and grass for a sense of speed — plus rotating sun rays, flapping distant birds, dust puffs behind
+the rear wheel and animated speed lines. It even opens with proper accessibility metadata (`role="img"`,
+`aria-label`, `<title>`, `<desc>`). `UD-Q4_K_XL` (Unsloth Dynamic) quantization.
+
 ---
 
 ## ⚙️ How they were generated
@@ -87,6 +100,7 @@ for every variant is preserved verbatim in [`configs/`](configs/) — these are 
 | `27B-PRISM-PRO-DQ` *(code)* | Ex0bit-Qwen3.6-27B-PRISM-PRO-DQ | PRISM-PRO-DQ | 27B (dense) | 0.6 | 0.95 | 20 | 0.0 | 200k | dual (16,12) |
 | `27B-Q4KM` | unsloth-Qwen3.6-27B-MTP | Q4_K_M | 27B (dense) | 0.7 | 0.8 | 20 | 1.5 | 150k | dual (16,12) |
 | `35B-A3B` | unsloth-Qwen3.6-35B-A3B-MTP | UD-IQ4_XS | ~3B (MoE) | 0.7 | 0.8 | 20 | 1.5 | 200k | single |
+| `3.8-27B-Q4KXL` | unsloth-Qwen3.8-27B | UD-Q4_K_XL | 27B (dense) | 0.7 | 0.8 | 20 | 1.5 | 150k | dual (16,12) |
 
 Shared across all runs: `min-p 0.0`, `repeat-penalty 1.0`, KV cache `q8_0`, MTP speculative decoding
 (`--spec-type draft-mtp --spec-draft-n-max 2`), flash-attn on, reasoning off.
@@ -107,12 +121,14 @@ markup).
 │   ├── Qwen3.6-27B-PRISM-PRO-DQ-agent.svg
 │   ├── Qwen3.6-27B-PRISM-PRO-DQ-code.svg
 │   ├── Qwen3.6-27B-Q4KM.svg
-│   └── Qwen3.6-35B-A3B-UD-IQ4_XS.svg
+│   ├── Qwen3.6-35B-A3B-UD-IQ4_XS.svg
+│   └── Qwen3.8-27B-UD-Q4_K_XL.svg
 └── configs/     # verbatim llama-server launch commands
     ├── Qwen3.6-27B-PRISM-PRO-DQ-agent.config
     ├── Qwen3.6-27B-PRISM-PRO-DQ-code.config
     ├── Qwen3.6-27B-Q4KM.config
-    └── Qwen3.6-35B-A3B-UD-IQ4_XS.config
+    ├── Qwen3.6-35B-A3B-UD-IQ4_XS.config
+    └── Qwen3.8-27B-UD-Q4_K_XL.config
 ```
 
 ---
