@@ -78,6 +78,19 @@ trees and grass for a sense of speed — plus rotating sun rays, flapping distan
 the rear wheel and animated speed lines. It even opens with proper accessibility metadata (`role="img"`,
 `aria-label`, `<title>`, `<desc>`). `UD-Q4_K_XL` (Unsloth Dynamic) quantization.
 
+### 6. Qwen4-35B-A3B (NVFP4-KVFP8)
+
+<p align="center">
+  <img src="svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg" alt="Pelican on a bicycle — Qwen4-35B-A3B NVFP4-KVFP8" width="480">
+</p>
+
+The first **Qwen4** entry, generated with **NVFP4** weights and an **FP8 KV cache**. A polished
+full-scene cartoon: layered sky gradient, rayed sun, clouds, distant birds, grass tufts and tiny
+flowers, an elliptical ground shadow — and a red-framed bicycle with spoked wheels, chain, crank and
+pedals. The pelican gets a white body with feather detailing, gray tail feathers, a long white neck,
+a large orange **pouch** under the beak, a crest, and a wing stretched forward to the handlebars with
+both legs reaching the pedals.
+
 ---
 
 ## ⚙️ How they were generated
@@ -101,6 +114,7 @@ for every variant is preserved verbatim in [`configs/`](configs/) — these are 
 | `27B-Q4KM` | unsloth-Qwen3.6-27B-MTP | Q4_K_M | 27B (dense) | 0.7 | 0.8 | 20 | 1.5 | 150k | dual (16,12) |
 | `35B-A3B` | unsloth-Qwen3.6-35B-A3B-MTP | UD-IQ4_XS | ~3B (MoE) | 0.7 | 0.8 | 20 | 1.5 | 200k | single |
 | `3.8-27B-Q4KXL` | unsloth-Qwen3.8-27B | UD-Q4_K_XL | 27B (dense) | 0.7 | 0.8 | 20 | 1.5 | 150k | dual (16,12) |
+| `4-35B-A3B-NVFP4` | Qwen4-35B-A3B | NVFP4 (KV: FP8) | ~3B (MoE) | — | — | — | — | — | — |
 
 Shared across all runs: `min-p 0.0`, `repeat-penalty 1.0`, KV cache `q8_0`, MTP speculative decoding
 (`--spec-type draft-mtp --spec-draft-n-max 2`), flash-attn on, reasoning off.
@@ -122,7 +136,8 @@ markup).
 │   ├── Qwen3.6-27B-PRISM-PRO-DQ-code.svg
 │   ├── Qwen3.6-27B-Q4KM.svg
 │   ├── Qwen3.6-35B-A3B-UD-IQ4_XS.svg
-│   └── Qwen3.8-27B-UD-Q4_K_XL.svg
+│   ├── Qwen3.8-27B-UD-Q4_K_XL.svg
+│   └── Qwen4-35B-A3B-NVFP4-KVFP8.svg
 └── configs/     # verbatim llama-server launch commands
     ├── Qwen3.6-27B-PRISM-PRO-DQ-agent.config
     ├── Qwen3.6-27B-PRISM-PRO-DQ-code.config
